@@ -1,6 +1,6 @@
 /* راحة — service worker
    Bump CACHE when index.html changes. */
-const CACHE = 'raha-v2';
+const CACHE = 'raha-v3';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
