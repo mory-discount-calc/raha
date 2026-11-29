@@ -18,6 +18,9 @@
     try { saved = localStorage.getItem('raha-theme'); } catch (e) {}
     var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var acc = 'green';
+    try { var a0 = localStorage.getItem('raha-accent'); if (a0 && /^(green|red|black|gray|yellow)$/.test(a0)) acc = a0; } catch (e) {}
+    document.documentElement.setAttribute('data-accent', acc);
     var lang = 'ar';
     try { if (localStorage.getItem('raha-lang') === 'en') lang = 'en'; } catch (e) {}
     document.documentElement.setAttribute('lang', lang);
@@ -25,8 +28,16 @@
   })();
 </script>
 <style>
-  :root { --sand:#f4efec; --page:#ffffff; --ink:#251f21; --ink-2:#585254; --teal:#73a89a; --hairline:#eae9ea; --flash:#ffc83d; }
-  :root[data-theme="dark"] { --sand:#221c1f; --page:#171315; --ink:#f2ece9; --ink-2:#b0a7aa; --teal:#8ec4b5; --hairline:#3a3236; }
+  :root { --sand:#f4efec; --page:#ffffff; --ink:#251f21; --ink-2:#585254; --teal:#73a89a; --hairline:#eae9ea; --flash:#ffc83d; --on:#fff; --acct:#73a89a; }
+  :root[data-theme="dark"] { --sand:#221c1f; --page:#171315; --ink:#f2ece9; --ink-2:#b0a7aa; --teal:#8ec4b5; --hairline:#3a3236; --on:#fff; --acct:#8ec4b5; }
+  :root[data-accent="red"] { --teal:#d64545; --on:#fff; --acct:#c23a3a; }
+  :root[data-accent="black"] { --teal:#1e1e1e; --on:#fff; --acct:#1e1e1e; }
+  :root[data-accent="gray"] { --teal:#6f6f73; --on:#fff; --acct:#5f5f63; }
+  :root[data-accent="yellow"] { --teal:#f5b800; --on:#1e1e1e; --acct:#8a6200; }
+  :root[data-theme="dark"][data-accent="red"] { --teal:#ef6b6b; --on:#1e1e1e; --acct:#ef6b6b; }
+  :root[data-theme="dark"][data-accent="black"] { --teal:#f2ece9; --on:#1e1e1e; --acct:#f2ece9; }
+  :root[data-theme="dark"][data-accent="gray"] { --teal:#a9a9ae; --on:#1e1e1e; --acct:#a9a9ae; }
+  :root[data-theme="dark"][data-accent="yellow"] { --teal:#ffc83d; --on:#1e1e1e; --acct:#ffc83d; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
   body {
@@ -40,9 +51,9 @@
   .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
   .theme { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--hairline); border-radius: 999px; }
   .theme button { font: inherit; min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); cursor: pointer; }
-  .theme button[aria-pressed="true"] { background: var(--teal); color: #fff; font-weight: 600; }
+  .theme button[aria-pressed="true"] { background: var(--teal); color: var(--on); font-weight: 600; }
   h1 { font-size: 28px; line-height: 1.15; font-weight: 400; margin: 0 0 8px; letter-spacing: -0.01em; }
-  .fact { color: var(--teal); font-weight: 600; margin: 0 0 28px; }
+  .fact { color: var(--acct); font-weight: 600; margin: 0 0 28px; }
   .dial { position: relative; width: 240px; height: 240px; margin: 0 auto 28px; }
   .dial svg { width: 100%; height: 100%; transform: rotate(-90deg); }
   html[dir="rtl"] .dial svg { transform: rotate(-90deg) scaleY(-1); }
@@ -53,19 +64,24 @@
   .status { color: var(--ink-2); margin-top: 4px; }
   .go {
     display: block; width: 100%; font: inherit; font-size: 22px; font-weight: 600; min-height: 72px;
-    border: 0; border-radius: 24px; background: var(--teal); color: #fff; cursor: pointer; margin-bottom: 40px;
+    border: 0; border-radius: 24px; background: var(--teal); color: var(--on); cursor: pointer; margin-bottom: 40px;
   }
   .go.stop { background: var(--sand); color: var(--ink); }
   .go:active { transform: scale(.98); }
   .chips-label { color: var(--ink-2); margin: 0 0 12px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
   .chip { font: inherit; min-height: 44px; min-width: 64px; padding: 8px 14px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--page); color: var(--ink); cursor: pointer; }
-  .chip[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .chip[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: var(--on); }
   .field label { display: block; color: var(--ink-2); margin-bottom: 8px; }
   .field input { width: 100%; font: inherit; font-size: 18px; padding: 10px 12px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--page); color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
   html[dir="ltr"] .field input { text-align: left; }
   .field input:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
   .hint { color: var(--ink-2); margin: 8px 0 0; min-height: 24px; }
+  .accent { margin-top: 32px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .accent .lbl { color: var(--ink-2); }
+  .sw { width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(128,128,128,.55); position: relative; }
+  .sw::before { content: ""; position: absolute; inset: -6px; }
+  .sw[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 3px; }
   .closing { color: var(--ink-2); margin: 40px 0 0; text-align: center; }
   .flash { position: fixed; inset: 0; z-index: 10; display: none; flex-direction: column; align-items: center; justify-content: center; background: var(--flash); color: #1e1e1e; font-size: 40px; font-weight: 700; text-align: center; padding: 24px; cursor: pointer; animation: blink .5s steps(1) infinite; }
   .flash small { font-size: 16px; font-weight: 400; margin-top: 12px; }
@@ -111,6 +127,8 @@
     <p class="hint" id="hint"></p>
   </div>
 
+  <div class="accent" id="accent" role="group" aria-label="اللون"><span class="lbl" data-i="accent">اللون</span></div>
+
   <p class="closing"><span data-i="closing">تطوير عمرو مصطفى توفيق</span><br><span data-i="version">v1.0</span></p>
 </div>
 
@@ -127,7 +145,7 @@
     ar: {
       title: 'راحة', fact: 'مؤقت الراحة بين المجموعات', ready: 'جاهز', running: 'استريح…', finished: 'خلصت',
       start: 'ابدأ', stop: 'إلغاء', again: 'ابدأ تاني', chips: 'مدة الراحة', custom: 'أو اكتب المدة بالثواني',
-      sec: 'ث', done: 'خلصت الراحة!', tap: 'اضغط في أي مكان',
+      accent: 'اللون', sec: 'ث', done: 'خلصت الراحة!', tap: 'اضغط في أي مكان',
       bad: 'اكتب رقم من 5 لحد 3600 ثانية.',
       closing: 'تطوير عمرو مصطفى توفيق', version: 'v1.0', langAr: 'العربية', langEn: 'English',
       light: 'نهاري', dark: 'ليلي', themeAria: 'وضع العرض', langAria: 'اللغة'
@@ -135,12 +153,13 @@
     en: {
       title: 'Raha', fact: 'Gym rest timer', ready: 'Ready', running: 'Rest…', finished: 'Done',
       start: 'Start', stop: 'Cancel', again: 'Start again', chips: 'Rest time', custom: 'Or type the time in seconds',
-      sec: 's', done: 'Rest is over!', tap: 'Tap anywhere',
+      accent: 'Color', sec: 's', done: 'Rest is over!', tap: 'Tap anywhere',
       bad: 'Enter a number from 5 to 3600 seconds.',
       closing: 'Developed by Amr Moustafa Tawfik', version: 'v1.0', langAr: 'Arabic', langEn: 'English',
       light: 'Light', dark: 'Dark', themeAria: 'Display mode', langAria: 'Language'
     }
   };
+  var ACC = [['green', '#73a89a', 'أخضر', 'Green'], ['red', '#d64545', 'أحمر', 'Red'], ['black', '#1e1e1e', 'أسود', 'Black'], ['gray', '#8a8a8f', 'رمادي', 'Gray'], ['yellow', '#ffc83d', 'أصفر', 'Yellow']];
   var LANG = document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'ar';
   var duration = 60, state = 'idle', endAt = 0, tick = null, ctx = null, lock = null, buzz = null, badInput = false;
   try { var sv = parseInt(localStorage.getItem('raha-secs'), 10); if (sv >= MIN && sv <= MAX) duration = sv; } catch (e) {}
@@ -180,6 +199,9 @@
     $('lang-en').setAttribute('aria-pressed', LANG === 'en' ? 'true' : 'false');
     var cs = $('chips').children;
     for (var j = 0; j < cs.length; j++) cs[j].textContent = cs[j].dataset.v + ' ' + s.sec;
+    var sws = document.querySelectorAll('.sw');
+    for (var q = 0; q < sws.length; q++) sws[q].setAttribute('aria-label', ACC[q][LANG === 'en' ? 3 : 2]);
+    $('accent').setAttribute('aria-label', s.accent);
     try { localStorage.setItem('raha-lang', LANG); } catch (e) {}
     paint();
   }
@@ -270,6 +292,19 @@
   $('lang-ar').addEventListener('click', function () { applyLang('ar'); });
   $('lang-en').addEventListener('click', function () { applyLang('en'); });
 
+  function setAccent(name) {
+    document.documentElement.setAttribute('data-accent', name);
+    var sws = document.querySelectorAll('.sw');
+    for (var q = 0; q < sws.length; q++) sws[q].setAttribute('aria-pressed', sws[q].dataset.c === name ? 'true' : 'false');
+    try { localStorage.setItem('raha-accent', name); } catch (e) {}
+  }
+  ACC.forEach(function (a) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sw'; b.dataset.c = a[0];
+    b.style.background = a[1]; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () { setAccent(a[0]); });
+    $('accent').appendChild(b);
+  });
+  setAccent(document.documentElement.getAttribute('data-accent') || 'green');
   applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
   applyLang(LANG);
 </script>
