@@ -1,7 +1,7 @@
 /* راحة — service worker
    Bump CACHE when index.html changes.
    Pages: cache first (opens instantly), refreshed in the background; the new version shows on the next open. */
-const CACHE = 'raha-v18';
+const CACHE = 'raha-v19';
 const PREFIX = 'raha-';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
