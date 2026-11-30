@@ -30,7 +30,7 @@
 </script>
 <style>
   :root { --sand:#f4efec; --page:#ffffff; --ink:#251f21; --ink-2:#585254; --teal:#73a89a; --hairline:#eae9ea; --flash:#ffc83d; --on:#fff; --acct:#73a89a; }
-  :root[data-theme="dark"] { --sand:#221c1f; --page:#171315; --ink:#f2ece9; --ink-2:#b0a7aa; --teal:#8ec4b5; --hairline:#3a3236; --on:#fff; --acct:#8ec4b5; }
+  :root[data-theme="dark"] { --sand:#141414; --page:#0a0a0a; --ink:#f2ece9; --ink-2:#b0b0b0; --teal:#8ec4b5; --hairline:#262626; --on:#fff; --acct:#8ec4b5; }
   :root[data-accent="red"] { --teal:#d64545; --on:#fff; --acct:#c23a3a; }
   :root[data-accent="black"] { --teal:#1e1e1e; --on:#fff; --acct:#1e1e1e; }
   :root[data-accent="gray"] { --teal:#6f6f73; --on:#fff; --acct:#5f5f63; }
@@ -90,7 +90,7 @@
   @keyframes blink { 0% { background: var(--flash); } 50% { background: #ffffff; } }
   @media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
 </style>
-<style>html{background:var(--page)}html.pre body{visibility:hidden}</style><script>(function(){var d=document.documentElement.getAttribute('data-theme')==='dark',m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#171315':'#f4efec')})();if(document.documentElement.getAttribute('lang')==='en'){document.documentElement.classList.add('pre');setTimeout(function(){document.documentElement.classList.remove('pre')},1500)}</script>
+<style>html{background:var(--page)}html.pre body{visibility:hidden}</style><script>(function(){var d=document.documentElement.getAttribute('data-theme')==='dark',m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#0a0a0a':'#f4efec')})();if(document.documentElement.getAttribute('lang')==='en'){document.documentElement.classList.add('pre');setTimeout(function(){document.documentElement.classList.remove('pre')},1500)}</script>
 </head>
 <body>
 <div class="wrap">
@@ -211,7 +211,7 @@
     $('theme-light').setAttribute('aria-pressed', mode === 'dark' ? 'false' : 'true');
     $('theme-dark').setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
     try { localStorage.setItem('raha-theme', mode); } catch (e) {}
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', mode === 'dark' ? '#171315' : '#f4efec');
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', mode === 'dark' ? '#0a0a0a' : '#f4efec');
   }
 
   /* sound: the AudioContext is created and unlocked inside the Start tap */
